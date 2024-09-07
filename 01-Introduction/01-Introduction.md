@@ -22,19 +22,61 @@ Webの世界では、大きく分けて**クライアント**と**サーバー**
 ### 1.1.3 クライアントサイド技術とサーバーサイド技術
 
 - クライアントサイド技術
+  - クライアント側にスクリプト(プログラム)と必要なデータをダウンロードしクライアント上で実行する仕組みのこと
 - サーバーサイド技術
+  - サーバー側であらかじめ決められた処理を行い、その結果を(一般的には)HTMLとしてクライアントに送信する
 
 ## 1.2 サーバーサイド技術におけるPHPの位置づけ
+- 習得が容易である。
+  - 文法がシンプルで、初学者にも習得が簡単。
+- ドキュメントが充実している
+- 利用できる環境が豊富である。
+  - PHPは、Windows, macOS,Unix(Linux)をはじめ代表的なプラットフォームで実行できる。
 
 ## 1.3 PHP環境を設定するための手順
+あらかじめ、手元のマシンにPHPの実行環境を用意する。
 
 ### 1.3.1 PHPプログラミングに必要なソフトウェア
+- Webサーバ(Apache HTTP Server)
+- PHP(PHP:Hypertext Preprocessor)
+- データベースサーバー(MariaDB)
+- コードエディター
+  - Visual Studio Code
+  - Atom
+  - Sublime Text
 
 ### 1.3.2 XAMPPのインストール
+[XAMPP](https://www.apachefriends.org/jp/download.html)をダウンロードし、インストールする
 
 ### 1.3.3 Visual Studio Codeのインストール
+[Visual Studio Code](https://code.visualstudio.com/Download)をダウンロードし、インストールする
 
 ### 1.3.4 サンプル実行のための準備
+- php.iniの設定
+  |編集内容|概要|
+  |:---|:---|
+  |output_buffering=4096|バッファリング処理の有効化(バッファーサイズ)|
+  |error_reporting=E_ALL|エラーの出力レベル|
+  |default_charset="UTF-8"|既定の文字コード|
+  |date.timezone=Asia/Tokyo|既定のタイムゾーン|
+  |display_errors=On|エラーの表示|
+- MariaDB
+  - rootユーザーのパスワードを変更する
+    ```SQL
+    mysqladmin -u root passowrd
+    ```
+  - サンプルデータベースの作成  
+    ```SQL
+    mysql -u root -p
+    CREATE DATABASE selfphp CHARACTER SET utf8;
+    USE selfphp;
+    source ./selfphp.sql
+    ```
+  - データベースアクセス用の新規ユーザーを設定する
+    ```SQL
+    GRANT ALL PRIVILEGES ON selfphp.* TO selfusr@localhost IDENTIFIED BY 'selfpass';
+    ```
+
 
 ## 1.4 PHPの基本構文
 
@@ -44,15 +86,32 @@ Webの世界では、大きく分けて**クライアント**と**サーバー**
 Apacheは拡張子が「.php」であるファイルが要求されたタイミングでPHPの実行エンジンを起動する。    
 
 ### 1.4.3 文字コード
+PHPの世界では、BOM付きファイルを正しく処理できない場合がある。.phpファイルを保存する場合には、    
+必ず、BOMなしのUTF-8として保存すること。
 
 ### 1.4.4 改行コードの設定
+- プラットフォーム単位の改行コード
+  |プラットフォーム|改行コード|
+  |:---|:---|
+  |Windows|CR+LF|
+  |macOS/Unix|LF|
+- PHPの世界では改行コードはLFで統一しておくべきとされている。
 
 ### 1.4.5 PHPはインタプリター型の言語
+最新のPHP8では待望の**JIT(Just-In-Time)**機能を搭載。**JIT**は、ソースコードを(毎回翻訳するのではなく)内部的に一括翻訳する。    
+一括翻訳されたコードはメモリ上に保存されて再利用されるので、実行効率が大幅に向上されている。
 
 ### 1.4.6 PHPはHTML埋め込み言語
+**HTML埋め込み型言語**と呼ばれることもある。PHPはHTMLコード内に\<?php ～ ?\>というブロック(スクリプトブロック)を埋め込み、    
+その中に自由に命令文を記述できるかである。
 
 ### 1.4.7 文を区切るのはセミコロン
+PHPでは文の区切りには**セミコロン(;)**を使う必要がある。
 
 ### 1.4.8 大文字/小文字は区別しない
+PHPでは、命令の大文字/小文字は区別しない。
 
 ### 1.4.9 コメントは開発者のための備忘録
+- \<!-- ～ --\>
+- //, #
+- /* ～ */
