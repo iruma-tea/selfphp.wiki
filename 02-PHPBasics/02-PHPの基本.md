@@ -51,6 +51,42 @@ print $$x; // 結果：PHP:
 ```
 
 ## 2.2 定数
+入れ物と中身がワンセットになっていて、途中で中身を変更できない入れ物のことを**定数**と言う。
+
+### 2.2.1 定数の基本
+```php
+[構文] const命令
+
+const 定数名 = 値;
+```
+```php
+<?php
+const TAX = 1.1;
+$price = 1000;
+$sum = $price * TAX;
+print $sum; //結果: 1100 
+
+```
+### 2.2.2 定数のルール
+- 名前の先頭に「$」はつけない。
+- 名前は、PHPで意味を持つ予約語でないこと。
+- すべて大文字で命令する。
+- 利用できる型は限定される。
+
+### 2.2.3 define関数
+定数は(const以外にも)defineで定義してもかまわない。
+```php
+define('TAX', 1.1);
+```
+
+#### const/defineの相違点
+![const/defineの相違点](https://github.com/iruma-tea/selfphp/wiki/assets/02-PHPBasics/const_define.png)
+
+### 2.2.4 定義済みの定数
+PHPには最初から用意されている(定義済みの)定数が用意されている。定義済みの定数は無条件に利用可能。
+
+#### 主な定義済みの定数
+![主な定義済みの定数](https://github.com/iruma-tea/selfphp/wiki/assets/02-PHPBasics/PredefinedConstants.png)
 
 ## 2.3 データ型
 
