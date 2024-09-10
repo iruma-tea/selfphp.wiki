@@ -89,6 +89,11 @@ PHPには最初から用意されている(定義済みの)定数が用意され
 ![主な定義済みの定数](https://github.com/iruma-tea/selfphp/wiki/assets/02-PHPBasics/PredefinedConstants.png)
 
 ## 2.3 データ型
+PHPはデータ型に対して寛容。変数の方が中身に応じて自動的に形を変えてくれる。    
+**動的型付け言語**である。
+
+・PHPで利用できる主なデータ型
+![データ型](https://github.com/iruma-tea/selfphp/wiki/assets/02-PHPBasics/DataTypes.png)
 
 ## 2.4 配列
 
